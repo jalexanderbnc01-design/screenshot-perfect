@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application architecture
+- Keep the supplied HTML intact under public/reference as the functional fallback while modern workspaces are migrated; this preserves advanced original controls.
+- Use a centralized browser-local workspace provider and legacy storage keys with versioned normalization; the requested application is offline-first and must retain compatible JSON records.
+- Keep service execution behind an explicit integration adapter that refuses disconnected operations; configuration is never proof of authentication.
+- Use a shared workspace shell on distinct TanStack content routes, and semantic CSS tokens for presentation; this keeps navigation and appearance consistent.
