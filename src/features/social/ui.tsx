@@ -1,9 +1,9 @@
-import {Instagram,Youtube,Facebook,Music2,ImageOff,ChevronRight} from 'lucide-react';
+import {Instagram,Youtube,Facebook,Music2,ImageOff,ChevronRight,Layers} from 'lucide-react';
 import {Button} from '@/components/ui/button';
 import projects from '@/assets/projects.png.asset.json';
-import {type ReactNode} from 'react';
+import {useState,type ReactNode} from 'react';
 export function SocialIcon({platform,small=false}:{platform:string;small?:boolean}){return <span className={`social-icon ${platform.toLowerCase()} ${small?'small':''}`} title={platform}>{platform==='Instagram'?<Instagram size={small?11:17}/>:platform==='YouTube'?<Youtube size={small?11:17}/>:platform==='Facebook'?<Facebook size={small?11:17}/>:platform==='TikTok'?<Music2 size={small?11:17}/>:platform==='X'?'𝕏':platform==='Bluesky'?'B':platform==='LinkedIn'?'in':platform.slice(0,1)}</span>;}
-export function ProjectThumb({index=0}:{index?:number}){return <div className={`project-thumb project-${index%4}`}><img src={projects.url} alt={['Industrial design concept','Ultratech technical backpack','B62 exosuit concept','St. Croix architecture project'][index%4]}/></div>;}
+export function ProjectThumb({index=0}:{index?:number}){const [broken,setBroken]=useState(false);return <div className={`project-thumb project-${index%4} grid place-items-center text-muted-foreground`}>{broken?<Layers size={16}/>:<img src={projects.url} onError={()=>setBroken(true)} alt={['Industrial design concept','Ultratech technical backpack','B62 exosuit concept','St. Croix architecture project'][index%4]}/>}</div>;}
 export function StatusBadge({status}:{status:string}){return <span className={`badge-status ${status.toLowerCase()}`}>{status==='Drafts'?'Draft':status}</span>;}
 export function Panel({title,action,children,className=''}:{title:string;action?:ReactNode;children:ReactNode;className?:string}){return <section className={`panel ${className}`}><div className="panel-heading"><h2>{title}</h2>{action}</div>{children}</section>;}
 export function Empty({label='No records yet',action}:{label?:string;action?:ReactNode}){return <div className="empty-state"><ImageOff size={25}/><p>{label}</p>{action&&<div className="mt-4">{action}</div>}</div>;}
